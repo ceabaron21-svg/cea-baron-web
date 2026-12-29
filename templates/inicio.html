@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+{% set wa_fallback_general = "https://wa.me/573232200144?text=Hola%20CEA%20BARON%2C%20quiero%20informacion%20sobre%20los%20cursos" %}
+{% set wa_fallback_inscripcion = "https://wa.me/573232200144?text=Hola%20CEA%20BARON%2C%20me%20interesa%20inscribirme" %}
+
+{% set logo_url = url_for('static', filename='img/logo_II_cea_baron.webp') %}
+{% set videos_lista = hero_videos | default([]) %}
+{% set primer_video_url = url_for('static', filename=videos_lista[0]) if videos_lista else '' %}
+
+
+<!-- =====================================
+     1. PORTADA CON VÍDEOS
+====================================== -->
+
+<section id="inicio" class="bloque hero hero-con-video">
+
+    {% if primer_video_url %}
+    <div class="hero-video-bg" aria-hidden="true">
+        <video
+            id="hero-bg-video"
+            class="hero-video-element"
+            data-src="{{ primer_video_url }}"
+            muted
+            playsinline
+            preload="none"
+        ></video>
+        <div class="hero-video-overlay"></div>
+    </div>
+    {% endif %}
+
+    <div class="hero-texto">
+        <span class="tag">CEA BARÓN · Bucaramanga</span>
+
+        <h1>
+            No solo aprendas a conducir,
+            aprende a dominar tu camino.
+        </h1>
+
+        <p>
+            Agendamiento organizado, acompañamiento cercano
+            y bases reales de vía y mecánica para que
+            aprendas en serio.
+        </p>
+
+        <div class="hero-acciones">
+            <a
+                href="{{ wa_general or wa_fallback_general }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-principal"
+            >
+                Cotizar por WhatsApp
+            </a>
+
+            <a href="#servicios" class="btn-secundario">
+                Ver planes
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <img
+            src="{{ logo_url }}"
+            alt="Escudo CEA BARÓN"
+            class="hero-logo"
+            decoding="async"
+            fetchpriority="high"
+        >
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     2. PRESENTACIÓN DE CEA BARÓN
+====================================== -->
+
+<section id="presentacion" class="bloque">
+    <h2>Tu próxima aventura comienza al volante</h2>
+
+    <p>
+        En CEA BARÓN queremos ayudarte a dar el siguiente paso
+        hacia tu independencia.
+    </p>
+
+    <p>
+        Contamos con formación para licencias A2, B1 y C1,
+        combinando aprendizaje teórico y práctico para que
+        desarrolles tus habilidades de conducción.
+    </p>
+
+    <p>
+        Ya sea que quieras conducir una motocicleta,
+        un automóvil particular o un vehículo de servicio público,
+        queremos acompañarte en el camino hacia tu nueva licencia.
+    </p>
+
+    <p><strong>¡Comienza hoy tu formación con CEA BARÓN!</strong></p>
+</section>
+
+
+<!-- =====================================
+     3. POR QUÉ ELEGIR CEA BARÓN
+====================================== -->
+
+<section id="por-que-baron" class="bloque">
+    <h2>¿Por qué elegir CEA BARÓN?</h2>
+
+    <h3>
+        No se trata solamente de aprender a manejar.
+        Se trata de prepararte para la vida en la vía.
+    </h3>
+
+    <p class="lead-baron">
+        En CEA BARÓN creemos que un buen conductor no solo
+        conoce las normas de tránsito, sino que también
+        comprende la importancia de tomar decisiones responsables.
+    </p>
+
+    <p>Por eso, promovemos una formación que integra:</p>
+
+    <ul>
+        <li>Conocimientos de seguridad vial.</li>
+        <li>Desarrollo de habilidades prácticas.</li>
+        <li>Responsabilidad al conducir.</li>
+        <li>Confianza y preparación para la vía.</li>
+        <li>Formación para licencias A2, B1 y C1.</li>
+    </ul>
+
+    <p><strong>CEA BARÓN: Aprende, conduce y conquista nuevos caminos.</strong></p>
+</section>
+
+
+<!-- =====================================
+     4. SERVICIOS Y LICENCIAS
+====================================== -->
+
+<section id="servicios" class="bloque">
+    <h2>Servicios y Planes</h2>
+
+    <div class="grid">
+        {% set mapa_clases = {
+            'Licencia A2': 'card-a2',
+            'Licencia B1': 'card-b1',
+            'Licencia C1': 'card-c1',
+            'Certificado de manejo defensivo': 'card-defensivo'
+        } %}
+
+        {% for item in servicios %}
+            {% set clase_card = mapa_clases.get(item.titulo, 'card-refuerzo' if item.categoria == 'Complemento' else '') %}
+            <article class="card {{ clase_card }}">
+                <span class="tag">{{ item.categoria }}</span>
+
+                <h3>{{ item.titulo }}</h3>
+
+                {% if item.frase %}
+                    <h4 class="frase-servicio">{{ item.frase }}</h4>
+                {% endif %}
+
+                <p>{{ item.detalle }}</p>
+
+                <strong>{{ item.precio }}</strong>
+
+                {% if item.wa_url %}
+                <div class="card-acciones">
+                    <a
+                        href="{{ item.wa_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-secundario"
+                    >
+                        Cotizar {{ item.titulo }}
+                    </a>
+                </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- =====================================
+     5. CONTACTO
+====================================== -->
+
+<section id="contacto" class="bloque contacto-box">
+    <h2>¿Listo para empezar?</h2>
+
+    <p>
+        Te atendemos claro, sin vueltas:
+        horarios confirmados, requisitos al día
+        y cupos reales.
+    </p>
+
+    <a
+        href="{{ wa_inscripcion or wa_fallback_inscripcion }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-principal"
+    >
+        Hablar con un asesor
+    </a>
+</section>
+
+
+<!-- =====================================
+     6. REPRODUCCIÓN DE VÍDEOS
+====================================== -->
+
+{% if videos_lista %}
+<script id="hero-videos-data" type="application/json">
+[
+    {% for ruta in videos_lista %}
+        {{ url_for('static', filename=ruta) | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+]
+</script>
+
+<script src="{{ url_for('static', filename='hero-video.js') }}" defer></script>
+{% endif %}
+
+{% endblock %}

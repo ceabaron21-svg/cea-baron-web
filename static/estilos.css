@@ -1,0 +1,935 @@
+/* =========================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --verde: #176B42;
+    --verde-oscuro: #104A30;
+    --naranja: #F58220;
+    --naranja-hover: #DC6810;
+    --blanco: #FFFFFF;
+    --fondo: #F5F8F5;
+    --texto: #202820;
+    --texto-suave: #657168;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. ENCABEZADO
+========================================= */
+
+.topbar {
+    width: 100%;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--blanco);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--verde);
+    font-size: 21px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    clip-path: circle(50% at 50% 50%);
+    background: var(--blanco);
+}
+
+.topbar-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+}
+
+.topbar-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--fondo);
+    border: 1px solid #E3EBE5;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.topbar-social a:hover {
+    transform: translateY(-2px);
+    border-color: var(--naranja);
+    background: var(--blanco);
+}
+
+.topbar-social img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Compensación óptica para logos con más margen interno */
+.topbar-social a[aria-label="Facebook"] img,
+.topbar-social a[aria-label="WhatsApp"] img {
+    width: 32px;
+    height: 32px;
+    transform: scale(1.14);
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.topbar nav a {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.topbar nav a:hover {
+    color: var(--naranja);
+}
+
+
+/* =========================================
+   3. CONTENEDOR PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.bloque {
+    padding: 75px 8%;
+}
+
+.bloque h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    color: var(--verde);
+    margin: 0 0 25px;
+    line-height: 1.2;
+}
+
+
+/* =========================================
+   4. PORTADA CON VÍDEOS DE FONDO
+========================================= */
+
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+    color: var(--blanco);
+    isolation: isolate;
+    background: var(--verde-oscuro);
+}
+
+/* Contenedor de vídeos */
+
+.hero-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* Todos los vídeos tendrán el mismo tamaño visual */
+
+.hero-video-element {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* Oscurecimiento para leer los textos */
+
+.hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 35, 22, 0.88) 0%,
+        rgba(8, 35, 22, 0.65) 55%,
+        rgba(8, 35, 22, 0.45) 100%
+    );
+}
+
+/* Texto sobre el vídeo */
+
+.hero-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin: 20px 0;
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    font-size: clamp(16px, 1.6vw, 20px);
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Logotipo */
+
+.hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-logo {
+    width: min(290px, 100%);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    clip-path: circle(50% at 50% 50%);
+    background: var(--blanco);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.35));
+}
+
+
+/* =========================================
+   5. BOTONES INTERACTIVOS
+========================================= */
+
+.hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-principal,
+.btn-secundario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn-principal {
+    background: var(--naranja);
+    color: var(--blanco);
+    box-shadow: 0 6px 20px rgba(245, 130, 32, 0.3);
+}
+
+.btn-principal:hover {
+    background: var(--naranja-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(245, 130, 32, 0.4);
+}
+
+.btn-secundario {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.btn-secundario:hover {
+    background: var(--verde-oscuro);
+    transform: translateY(-3px);
+}
+
+.btn-principal:focus-visible,
+.btn-secundario:focus-visible,
+.topbar a:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   6. ETIQUETAS
+========================================= */
+
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: rgba(245, 130, 32, 0.15);
+    color: var(--naranja);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   7. TARJETAS DE SERVICIOS
+========================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #E3EBE5;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: var(--verde);
+    font-size: 23px;
+    margin: 0;
+}
+
+.card p {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.card strong {
+    color: var(--naranja);
+}
+
+.card-acciones {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.card-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   8. CONTACTO
+========================================= */
+
+.contacto-box {
+    text-align: center;
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.contacto-box h2 {
+    color: var(--blanco);
+}
+
+.contacto-box p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================
+   9. DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .topbar-social {
+        margin-right: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .topbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: 80vh;
+    }
+
+    .hero-texto {
+        margin: 0 auto;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-acciones {
+        justify-content: center;
+    }
+
+    .hero-logo {
+        width: 180px;
+    }
+
+    .hero-video-overlay {
+        background: rgba(8, 35, 22, 0.78);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .bloque {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .btn-principal,
+    .btn-secundario {
+        width: 100%;
+    }
+
+    .topbar nav a {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-video-element {
+        display: none;
+    }
+
+    .card,
+    .btn-principal,
+    .btn-secundario,
+    .topbar-social a {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   10. FONDOS DE LICENCIAS A2, B1 Y C1
+========================================= */
+
+.card-a2,
+.card-b1,
+.card-c1 {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+/* Licencia A2: foto_2.webp */
+
+.card-a2 {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("img/foto_2.webp");
+}
+
+/* Licencia B1: foto_1.webp */
+
+.card-b1 {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("img/foto_1.webp");
+}
+
+/* Licencia C1: foto_3.webp */
+
+.card-c1 {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("img/foto_3.webp");
+}
+
+/* Textos blancos */
+
+.card-a2 h3,
+.card-a2 p,
+.card-b1 h3,
+.card-b1 p,
+.card-c1 h3,
+.card-c1 p {
+    color: white;
+}
+
+/* Etiquetas naranjas */
+
+.card-a2 .tag,
+.card-b1 .tag,
+.card-c1 .tag {
+    background: rgba(245, 130, 32, 0.9);
+    color: white;
+}
+
+/* Precios destacados */
+
+.card-a2 strong,
+.card-b1 strong,
+.card-c1 strong {
+    color: #FFB66D;
+}
+
+
+/* =========================================
+   11. FONDO DE CLASES DE REFUERZO
+========================================= */
+
+.card-refuerzo {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("img/foto_4.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.card-refuerzo h3,
+.card-refuerzo p {
+    color: white;
+}
+
+.card-refuerzo .tag {
+    background: rgba(245, 130, 32, 0.9);
+    color: white;
+}
+
+.card-refuerzo strong {
+    color: #FFB66D;
+}
+
+
+/* =========================================
+   12. FONDO DE CERTIFICADO MANEJO DEFENSIVO
+========================================= */
+
+.card-defensivo {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("img/foto_5.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.card-defensivo h3,
+.card-defensivo p {
+    color: white;
+}
+
+.card-defensivo .tag {
+    background: rgba(245, 130, 32, 0.9);
+    color: white;
+}
+
+.card-defensivo strong {
+    color: #FFB66D;
+}
+
+
+/* =========================================
+   13. FRASES COMERCIALES DE LAS LICENCIAS
+========================================= */
+
+.frase-servicio {
+    color: #FFB66D;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   BURBUJAS COMERCIALES CEA BARÓN
+========================================= */
+
+.burbujas-contenedor {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    right: auto;
+
+    width: min(270px, calc(100vw - 40px));
+
+    z-index: 1999;
+}
+
+.burbuja-comercial {
+    position: relative;
+
+    padding: 18px;
+
+    background: #FFFFFF;
+    border: 2px solid #176B42;
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.burbuja-comercial.burbuja-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.burbuja-icono {
+    font-size: 26px;
+}
+
+.burbuja-comercial h3 {
+    color: #176B42;
+    font-size: 16px;
+    margin: 8px 18px 6px 0;
+}
+
+.burbuja-comercial p {
+    color: #657168;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.burbuja-boton {
+    display: inline-block;
+
+    padding: 9px 13px;
+
+    background: #F58220;
+    color: #FFFFFF;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.burbuja-boton:hover {
+    background: #DC6810;
+    transform: translateY(-2px);
+}
+
+.burbuja-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 24px;
+    color: #657168;
+
+    cursor: pointer;
+}
+
+.burbuja-cerrar:hover {
+    color: #F58220;
+}
+
+@media (max-width: 480px) {
+
+    .burbujas-contenedor {
+        bottom: 18px;
+        left: 15px;
+        right: auto;
+
+        width: min(250px, calc(100vw - 30px));
+    }
+
+    .burbuja-comercial {
+        padding: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .burbuja-comercial,
+    .burbuja-boton {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   BURBUJA DE FINANCIACIÓN - CEA BARÓN
+========================================= */
+
+.financiacion-contenedor {
+    position: fixed;
+    top: 115px;
+    right: 25px;
+
+    width: min(280px, calc(100vw - 40px));
+
+    z-index: 1998;
+}
+
+.financiacion-burbuja {
+    position: relative;
+    padding: 18px;
+
+    background: #176B42;
+    color: #FFFFFF;
+
+    border: 2px solid #F58220;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px) scale(0.94);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.financiacion-burbuja.financiacion-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+
+    animation: financiacion-entrada 0.5s ease-out;
+}
+
+@keyframes financiacion-entrada {
+    0% {
+        transform: translateY(-20px) scale(0.94);
+    }
+
+    70% {
+        transform: translateY(3px) scale(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.financiacion-burbuja h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 0 20px 14px 0;
+    color: #FFFFFF;
+}
+
+.financiacion-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 10px;
+    margin-bottom: 14px;
+
+    background: #FFFFFF;
+    border-radius: 10px;
+}
+
+.financiacion-logos img {
+    width: 46%;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.financiacion-boton {
+    display: block;
+    text-align: center;
+
+    padding: 10px 14px;
+
+    background: #F58220;
+    color: #FFFFFF;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.financiacion-boton:hover {
+    background: #DC6810;
+    transform: translateY(-2px);
+}
+
+.financiacion-nota {
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.financiacion-cerrar {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+
+    background: transparent;
+    border: none;
+
+    color: #FFFFFF;
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.financiacion-cerrar:hover {
+    color: #FFB66D;
+}
+
+@media (max-width: 480px) {
+
+    .financiacion-contenedor {
+        top: 100px;
+        right: 12px;
+
+        width: min(245px, calc(100vw - 24px));
+    }
+
+    .financiacion-burbuja {
+        padding: 14px;
+    }
+
+    .financiacion-burbuja h3 {
+        font-size: 15px;
+    }
+
+    .financiacion-logos img {
+        max-height: 35px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .financiacion-burbuja,
+    .financiacion-boton {
+        transition: none;
+        animation: none;
+    }
+
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ titulo }} | CEA BARÓN</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='estilos.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. ENCABEZADO CON REDES SOCIALES
+    ====================================== -->
+
+    <header class="topbar">
+
+        <a href="#inicio" class="brand">
+            <img
+                src="{{ url_for('static', filename='img/logo_CEABARON.webp') }}"
+                alt="Logo CEA BARÓN"
+                class="brand-logo"
+                decoding="async"
+            >
+            <strong>CEA BARÓN</strong>
+        </a>
+
+        <div class="topbar-social" aria-label="Redes sociales de CEA BARÓN">
+            <a href="https://www.facebook.com/ceabaron/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                <img
+                    src="{{ url_for('static', filename='img/logo_fb.webp') }}"
+                    alt="Facebook"
+                    decoding="async"
+                >
+            </a>
+            <a href="https://www.tiktok.com/@ceabaron" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                <img
+                    src="{{ url_for('static', filename='img/logo_tt.webp') }}"
+                    alt="TikTok"
+                    decoding="async"
+                >
+            </a>
+            <a href="https://www.instagram.com/ceabaron/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <img
+                    src="{{ url_for('static', filename='img/logo_ig.webp') }}"
+                    alt="Instagram"
+                    decoding="async"
+                >
+            </a>
+            <a href="{{ wa_general }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                <img
+                    src="{{ url_for('static', filename='img/logo_ws.webp') }}"
+                    alt="WhatsApp"
+                    decoding="async"
+                >
+            </a>
+        </div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#por-que-baron">Por qué elegirnos</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         2. CONTENIDO ORIGINAL
+    ====================================== -->
+
+    <main class="container">
+        {% block contenido %}{% endblock %}
+    </main>
+
+
+    <!-- =====================================
+         3. BOTÓN FLOTANTE DE WHATSAPP
+    ====================================== -->
+
+    <a
+        href="{{ wa_general }}"
+        class="whatsapp-flotante"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar con CEA BARÓN por WhatsApp"
+        title="Escríbenos por WhatsApp"
+    >
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <path d="M9 9c.4 2.5 2.5 4.6 5 5"/>
+            <path d="M9 9l1-1M14 14l1-1"/>
+        </svg>
+
+    </a>
+
+
+    <!-- =====================================
+         4. BURBUJA COMERCIAL ORIGINAL
+    ====================================== -->
+
+    <div
+        class="burbujas-contenedor"
+        id="burbujas-contenedor"
+    >
+
+        <div
+            class="burbuja-comercial"
+            id="burbuja-comercial"
+        >
+
+            <button
+                type="button"
+                class="burbuja-cerrar"
+                id="burbuja-cerrar"
+                aria-label="Cerrar mensaje"
+            >
+                &times;
+            </button>
+
+            <span
+                class="burbuja-icono"
+                id="burbuja-icono"
+            >
+                👋
+            </span>
+
+            <h3 id="burbuja-titulo">
+                ¡Bienvenido a CEA BARÓN!
+            </h3>
+
+            <p id="burbuja-texto">
+                Tu próxima aventura comienza aquí.
+            </p>
+
+            <a
+                href="#servicios"
+                class="burbuja-boton"
+                id="burbuja-enlace"
+            >
+                Conocer nuestros cursos
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         5. NUEVA BURBUJA DE FINANCIACIÓN
+    ====================================== -->
+
+    <div
+        class="financiacion-contenedor"
+        id="financiacion-contenedor"
+    >
+
+        <div
+            class="financiacion-burbuja"
+            id="financiacion-burbuja"
+        >
+
+            <!-- Cerrar anuncio -->
+            <button
+                type="button"
+                class="financiacion-cerrar"
+                id="financiacion-cerrar"
+                aria-label="Cerrar anuncio de financiación"
+            >
+                &times;
+            </button>
+
+            <!-- Título -->
+            <h3>
+                💳 ¡Financia tu licencia!
+            </h3>
+
+            <!-- Logotipos -->
+            <div class="financiacion-logos">
+
+                <img
+                    src="{{ url_for('static', filename='img/addi.webp') }}"
+                    alt="ADDI"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <img
+                    src="{{ url_for('static', filename='img/sistecredito.webp') }}"
+                    alt="Sistecrédito"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+            </div>
+
+            <!-- Botón de WhatsApp -->
+            <a
+                href="{{ wa_general }}"
+                class="financiacion-boton"
+                id="financiacion-enlace"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ¡Quiero financiar!
+            </a>
+
+            <!-- Condiciones -->
+            <p class="financiacion-nota">
+                Sujeto a aprobación y condiciones de las entidades.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         6. JAVASCRIPT DE LAS BURBUJAS
+    ====================================== -->
+
+    <script
+        src="{{ url_for('static', filename='burbujas.js') }}"
+        defer
+    ></script>
+
+</body>
+</html>

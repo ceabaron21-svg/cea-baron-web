@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Credenciales y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token.json
+
+# Sesiones de WhatsApp
+.wwebjs_auth/
+.wwebjs_cache/
+auth_info/
+*.session
+*.session-journal
+
+# Archivos locales y temporales
+.DS_Store
+Thumbs.db
